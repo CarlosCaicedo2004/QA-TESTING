@@ -1,4 +1,4 @@
-# BUG-006: El campo de código postal acepta letras
+# BUG-005: El campo de código postal acepta letras
 
 ## Resumen
 En el formulario de checkout, el campo Zip/Postal Code permite escribir letras y no valida el formato.
