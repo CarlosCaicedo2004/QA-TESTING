@@ -1,0 +1,28 @@
+
+## Tipo
+Mejora de usabilidad (no es un defecto funcional)
+
+## Descripción
+En el último paso del checkout (Overview) no existe una opción para volver y corregir los datos del comprador. La única salida es Cancel, que abandona el proceso y lleva a la pantalla de productos, por lo que el usuario debe empezar de nuevo.
+
+## Dónde se observó
+Checkout, pantalla Overview, casos TC-019 y TC-024
+
+## Pasos para reproducir
+1. Iniciar sesión con standard_user / secret_sauce
+2. Agregar un producto, ir al carrito y click en Checkout
+3. Completar nombre, apellido y código postal, y click en Continue
+4. En Overview, buscar una forma de volver a corregir un dato
+5. Click en Cancel
+
+## Resultado actual
+No hay botón para volver ni para editar. Cancel lleva a la pantalla de productos y el proceso debe repetirse. [Completar: al usar el botón Atrás del navegador, ¿los campos quedan llenos o vacíos?]
+
+## Impacto
+Si el usuario se equivoca en un dato, pierde el avance y debe volver a llenar todo, lo que puede aumentar los abandonos.
+
+## Sugerencia
+Agregar un botón "Back" o "Edit" en Overview que regrese al formulario conservando los datos ya escritos.
+
+## Severidad / Prioridad
+Baja / Baja
