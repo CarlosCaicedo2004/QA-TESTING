@@ -1,4 +1,4 @@
-# BUG-009: Insecure stylesheets are blocked on the login page (mixed content)
+# BUG-008: Insecure stylesheets are blocked on the login page (mixed content)
 
 ## Environment
 Chrome, https://automationexercise.com/login
