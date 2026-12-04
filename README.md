@@ -1,46 +1,36 @@
-# QA Portfolio CARLOS MAURICIO CAICEDO DIAGO
+# QA Portfolio — Carlos Mauricio Caicedo Diago
 
-Portafolio de QA Testing enfocado en demostrar habilidades prácticas para un rol de **QA Tester Junior**, cubriendo pruebas manuales, automatización y testing de APIs.
+Portafolio de QA Testing con proyectos reales: pruebas manuales, automatización de interfaz, pruebas de API y exploración con Chrome DevTools. Busco mi primera oportunidad como **QA Tester Junior**.
 
-##  Contenido
+## Contenido
 
-### 1. Manual Testing (`/manual-testing`)
-Pruebas manuales sobre [SauceDemo](https://www.saucedemo.com), una app de e-commerce de práctica.
-- **[test-plan.md](./manual-testing/test-plan.md)**: alcance, estrategia y ambiente de pruebas
-- **[test-cases.csv](./manual-testing/test-cases.csv)**: 25 casos de prueba cubriendo login, catálogo, carrito y checkout
-- **[bug-reports/](./manual-testing/bug-reports/)**: defectos encontrados y documentados, con pasos de reproducción, severidad/prioridad y evidencia
+### 1. Pruebas manuales (`/manual-testing`)
+Sobre [SauceDemo](https://www.saucedemo.com), una tienda de práctica.
+- [test-plan.md](./manual-testing/test-plan.md): alcance, estrategia y ambiente de pruebas
+- [test-cases.csv](./manual-testing/test-cases.csv): más de 25 casos de prueba (login, catálogo, carrito y checkout) con estado y observaciones
+- [bug-reports/](./manual-testing/bug-reports/): defectos (`BUG`), mejoras (`MEJ`) y observaciones (`OBS`), cada uno con pasos para reproducir, resultado actual y esperado, severidad y prioridad
 
-**Hallazgo destacado:** al usar el usuario `problem_user`, se detectó que las imágenes de los productos no corresponden a cada artículo (ver [BUG-001](./manual-testing/bug-reports/BUG-001-imagenes-incorrectas-problem-user.md)).
+### 2. Automatización en SauceDemo (`/automation-selenium-python`)
+Python, Selenium y pytest con **Page Object Model**. Siete pruebas para login, carrito y checkout, cuyos nombres llevan el ID del caso manual que automatizan (por ejemplo `test_tc019_checkout_exitoso`).
 
-### 2. Automation (`/automation-selenium-python`)
-Pruebas automatizadas con **Python, Selenium y pytest** sobre SauceDemo. Cada prueba lleva en su nombre el ID del caso manual que automatiza, así que se puede rastrear de la hoja de casos al código.
+### 3. Automatización en AutomationExercise (`/automationexercise-tests`)
+Mismo enfoque (Selenium, pytest y Page Object Model) sobre [AutomationExercise](https://automationexercise.com). Incluye el flujo completo de registro de usuario: crear la cuenta, verificar el mensaje de confirmación y borrarla al final para dejar el sitio limpio. Usa un correo único en cada ejecución.
 
-- `test_login.py`: TC-001, TC-002, TC-003
-- `test_carrito_checkout.py`: TC-013, TC-015, TC-019, TC-020
-- `conftest.py`: fixtures compartidos (apertura del navegador y login)
+### 4. Pruebas de API (`/api-testing-postman`)
+Colección de **Postman** con tests automáticos (`pm.test`) sobre la API pública de AutomationExercise: lista de productos, búsqueda con y sin parámetro obligatorio, y login válido e inválido.
 
-**Cómo ejecutarlas** (requiere Python y Chrome instalados):
+## Hallazgos destacados
+- [BUG-004](./manual-testing/bug-reports/BUG-004-checkout-con-carrito-vacio.md): se puede completar una compra con el carrito vacío (severidad alta)
+- [BUG-007](./manual-testing/bug-reports/BUG-007-api-busqueda-status-200-en-error.md): la API responde HTTP 200 ante peticiones inválidas y deja el error real solo en el cuerpo de la respuesta
+- [BUG-008](./manual-testing/bug-reports/BUG-008-redireccion-302-url-inexistente.md): una URL inexistente redirige (302) en vez de devolver un 404
+
+## Cómo ejecutar las pruebas automatizadas
+Requisitos: Python y Google Chrome instalados. Dentro de cada carpeta de automatización (`automation-selenium-python` o `automationexercise-tests`):
 
 ```
 pip install -r requirements.txt
 python -m pytest -v
 ```
 
-### 3. API Testing (`/api-testing-postman`)
-Colección de **Postman** con pruebas sobre la API pública de [AutomationExercise](https://automationexercise.com/api_list). Incluye tests automáticos (`pm.test`) que validan el status HTTP, el `responseCode` del body y los mensajes de respuesta.
-
-- `GET /api/productsList`: lista de productos
-- `POST /api/searchProduct`: búsqueda con y sin parámetro obligatorio
-- `POST /api/verifyLogin`: login con credenciales válidas e inválidas
-
-**Hallazgo destacado:** la API responde con status HTTP `200` incluso cuando la petición es inválida o el usuario no existe, y el error real viaja solo en el `responseCode` del body (400 o 404). Los tests marcados como `BUG` fallan a propósito para dejar este defecto documentado.
-
-**Cómo usarla:** importa `collection.json` en Postman (Import → seleccionar el archivo) y ejecuta las peticiones.
-
-##  Herramientas usadas
-- Documentación: Markdown, CSV
-- App bajo prueba: [SauceDemo](https://www.saucedemo.com)
-- Próximamente: Selenium, Cypress, Postman, Git
-
-##  Sobre este portafolio
-Este repositorio demuestra, de forma práctica, el ciclo completo de QA manual: desde la planificación (test plan) hasta el diseño de casos de prueba y el reporte estructurado de defectos, como base para avanzar hacia automatización y testing de APIs.
+## Herramientas
+Python, Selenium WebDriver, pytest, Page Object Model, Postman, SQL, Jira, Git y GitHub,
