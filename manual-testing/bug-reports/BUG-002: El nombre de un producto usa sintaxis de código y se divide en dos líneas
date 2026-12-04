@@ -1,0 +1,33 @@
+## Resumen
+En la página de inventario, el producto "Test.allTheThings() T-Shirt (Red)" tiene un formato de nombre distinto al de los demás productos y, al ser largo, se divide en dos líneas cortando la palabra "T-Shirt".
+
+## Entorno
+- **URL:** https://www.saucedemo.com
+- **Navegador:** Chrome (zoom 100 %, ventana: [completar])
+- **Usuario:** standard_user
+
+## Pasos para reproducir
+1. Iniciar sesión con standard_user / secret_sauce
+2. Observar los nombres de los productos en el inventario
+3. Ordenar por Name (A to Z) y mirar el último producto
+
+## Resultado actual
+- Los otros cinco productos siguen el formato "Sauce Labs [producto]"; este se llama "Test.allTheThings() T-Shirt (Red)", con sintaxis de código.
+- El nombre ocupa dos líneas y separa "T-" de "Shirt".
+- [Completar si lo confirmas: el nombre dice T-Shirt, pero la imagen muestra una prenda de manga larga.]
+
+## Resultado esperado
+Nombres con un formato consistente y legibles, que se ajusten al espacio de la tarjeta, y una imagen que corresponda a la descripción del producto.
+
+## Impacto
+Es un detalle de presentación que afecta la consistencia del catálogo. No impide ninguna función.
+
+## Severidad / Prioridad
+- **Severidad:** Baja
+- **Prioridad:** Baja
+
+## Evidencia
+[Captura del inventario con el producto resaltado]
+
+## Notas
+Detectado al ejecutar TC-008 (ordenar de A a Z). El orden alfabético es correcto.
