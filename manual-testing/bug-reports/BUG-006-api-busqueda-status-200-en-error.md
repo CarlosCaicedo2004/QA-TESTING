@@ -1,4 +1,4 @@
-# BUG-007: La API de búsqueda devuelve status HTTP 200 cuando la petición es inválida
+# BUG-006: La API de búsqueda devuelve status HTTP 200 cuando la petición es inválida
 
 ## Resumen
 Al llamar a `POST /api/searchProduct` sin el parámetro obligatorio `search_product`, la API responde con status HTTP 200, mientras que el body indica `responseCode: 400`. El encabezado HTTP y el body se contradicen.
