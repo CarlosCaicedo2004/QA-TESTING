@@ -1,4 +1,4 @@
-# BUG-008: Non-existent URL redirects (302) to the home page instead of returning a 404 error
+# BUG-007: Non-existent URL redirects (302) to the home page instead of returning a 404 error
 
 ## Environment
 Chrome, https://automationexercise.com
